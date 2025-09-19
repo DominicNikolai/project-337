@@ -2,7 +2,6 @@
   --max-size-unit: 100%;
 }
 
-/* keyframes originales */
 @keyframes wow {
   0% {
     transform: scale(0.75) rotate(-45deg);
