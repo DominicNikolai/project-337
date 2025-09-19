@@ -1,0 +1,68 @@
+:root {
+  /* si quieres cambiar la regla general, pon aquí variables globales */
+  --max-size-unit: 100%;
+}
+
+/* keyframes originales */
+@keyframes wow {
+  0% { transform: scale(0.75) rotate(-45deg); }
+  100% { transform: scale(1.5)  rotate(45deg); }
+}
+
+/* layout base */
+html, body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: hsl(5, 6%, 21%);
+  font-size: 100%;
+  width: 100%;
+}
+
+.animation {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  /* ocupa un square basado en el ancho de la ventana (igual al SCSS original) */
+  width: 100vw;
+  height: 100vw;
+  transform: translate(-50%, -50%);
+}
+
+/* wrapper de cada square: controla tamaño y centrado */
+.animation__square {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%); /* centrado independiente de tamaño */
+  /* --i se define en el HTML inline: style="--i:3" */
+  /* tamaño calculado: calc(100% - i * 3.5%)  (igual que percentage((100 - i*3.5) / 100)) */
+  width: clamp(0%, calc(100% - (var(--i) * 3.5%)), 100%);
+  height: clamp(0%, calc(100% - (var(--i) * 3.5%)), 100%);
+  pointer-events: none; /* evitar interacción si quieres */
+  /* puedes poner un z-index si quieres controlar superposición */
+}
+
+/* interior: pinta y anima (separa transform de centrado) */
+.animation__inner {
+  width: 100%;
+  height: 100%;
+  border-radius: 30%;
+  transform-origin: center center;
+
+  /* color HSL: h = i*5 ; s = (i+5)% ; l = (i+20)% */
+  background-color: hsl(
+    calc(var(--i) * 5),
+    calc((var(--i) + 5) * 1%),
+    calc((var(--i) + 20) * 1%)
+  );
+
+  /* animación: duración y delay calculado como 5 / i (igual que #{5 / $i}s) */
+  animation-name: wow;
+  animation-duration: 3s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  animation-direction: alternate;
+  animation-delay: calc(5s / var(--i));
+  animation-fill-mode: backwards;
+}
